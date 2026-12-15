@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Taberna Bistrô - Torres-RS</title>
+<meta name="description" content="Taberna Bistrô, restaurante na orla gastronômica de Torres-RS. Cozinha aberta, frutos do mar, carnes nobres, adega selecionada e drinks autorais.">
+<meta property="og:title" content="Taberna Bistrô - Torres-RS">
+<meta property="og:description" content="Cozinha aberta e excelência à mesa na orla gastronômica de Torres, Rio Grande do Sul.">
+<meta property="og:image" content="images/117A3111.jpg">
+<meta property="og:type" content="restaurant">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #A07830;
+    --black: #0A0A0A;
+    --black-soft: #121212;
+    --black-mid: #1C1C1C;
+    --white: #FAF8F4;
+    --white-dim: #D8D4CC;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── FOCUS & TACTILE STATES ── */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ── SKIP LINK ── */
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 1000;
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.8rem 1.4rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: top 0.3s;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(10,10,10,0.97); }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .nav-logo img {
+    height: 56px;
+    width: auto;
+    transition: height 0.3s;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.6rem 1.6rem;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+  .nav-cta:active { transform: scale(0.97); }
+
+  .nav-toggle {
+    display: none;
+    position: relative;
+    z-index: 101;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--white);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.7) 60%, var(--black) 100%);
+    z-index: 1;
+  }
+
+  /* Animated grain */
+  .hero-grain {
+    position: absolute;
+    inset: -50%;
+    width: 200%; height: 200%;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    animation: grain 0.5s steps(1) infinite;
+    z-index: 0;
+  }
+  @keyframes grain {
+    0%,100%{transform:translate(0,0)}
+    10%{transform:translate(-2%,-3%)}
+    20%{transform:translate(3%,2%)}
+    30%{transform:translate(-1%,4%)}
+    40%{transform:translate(2%,-2%)}
+    50%{transform:translate(-3%,1%)}
+    60%{transform:translate(1%,-1%)}
+    70%{transform:translate(-2%,3%)}
+    80%{transform:translate(3%,-3%)}
+    90%{transform:translate(-1%,2%)}
+  }
+
+  /* Gold orbs */
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}
+    50%{transform:translate(-50%,-50%) scale(1.15);opacity:0.7}
+  }
+
+  .hero-divider {
+    width: 1px; height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.2s ease both 0.2s;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.2s ease both 0.4s;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.2s ease both 0.5s;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .hero-subtitle {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white-dim);
+    margin-top: 1.5rem;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.2s ease both 0.7s;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.2s ease both 0.9s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 1rem 2.8rem;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+  }
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.25);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    padding: 1rem 2.8rem;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .btn-ghost:active { transform: scale(0.98); }
+
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .gold-rule {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: var(--gold);
+    padding: 1.8rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .intro-strip::-webkit-scrollbar { display: none; }
+  .intro-strip p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--black);
+    white-space: nowrap;
+  }
+  .intro-strip .dot {
+    width: 5px; height: 5px;
+    background: var(--black);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--black-soft);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--black-mid);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(201,168,76,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 30% 70%, rgba(201,168,76,0.1) 0%, transparent 60%);
+  }
+  .about-img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -2rem;
+    right: -2rem;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .about-badge strong {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1;
+  }
+  .about-badge span {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    font-weight: 600;
+  }
+  .about-frame-border {
+    position: absolute;
+    top: 1.5rem; left: 1.5rem;
+    right: -1.5rem; bottom: -1.5rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    z-index: -1;
+  }
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--white-dim);
+    margin-bottom: 1.2rem;
+  }
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--white-dim);
+  }
+  .feature-item::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* ── MENU SECTION ── */
+  .menu-section {
+    background: var(--black);
+    text-align: center;
+  }
+  .menu-section .section-title { margin-bottom: 0.5rem; }
+  .menu-desc {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--white-dim);
+    font-size: 1.1rem;
+    margin-bottom: 3.5rem;
+  }
+  .gold-rule.centered { margin: 1.5rem auto; }
+
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 4rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .menu-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--white-dim);
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .tab-btn.active { color: var(--gold); }
+  .tab-btn.active::after { transform: scaleX(1); }
+  .tab-btn:hover { color: var(--white); }
+  .tab-btn:active { opacity: 0.75; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .menu-panel { display: none; width: 100%; }
+  .menu-panel.active { display: contents; }
+
+  .dish-card {
+    background: var(--black-mid);
+    padding: 0;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+    border: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .dish-card:hover { background: #1e1e1e; }
+
+  .dish-image {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+  }
+  .dish-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .dish-card:hover .dish-image img {
+    transform: scale(1.1);
+  }
+
+  .dish-content {
+    padding: 2.2rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dish-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+  .dish-desc {
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: var(--white-dim);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+  .dish-price {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-top: auto;
+  }
+  .dish-tag {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 0.4rem 0.8rem;
+    z-index: 5;
+    border-radius: 2px;
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience {
+    background: var(--black-soft);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+  .exp-col {
+    padding: 5rem 3.5rem;
+    position: relative;
+  }
+  .exp-col:not(:last-child) {
+    border-right: 1px solid rgba(201,168,76,0.15);
+  }
+  .exp-col:first-child { background: var(--gold); }
+  .exp-col:first-child .exp-title,
+  .exp-col:first-child .exp-text,
+  .exp-col:first-child .exp-label { color: var(--black) !important; }
+  .exp-col:first-child .gold-rule { background: var(--black); }
+
+  .exp-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+  }
+  .exp-title {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .exp-text {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: var(--white-dim);
+  }
+
+  /* ── DRINKS & ADEGA ── */
+  .drinks-section {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 600px;
+  }
+  .drinks-left {
+    background: var(--black-mid);
+    padding: 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .drinks-right {
+    background: linear-gradient(135deg, #1a1208 0%, #0d0d0d 100%);
+    padding: 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .drinks-list {
+    list-style: none;
+    margin-top: 2rem;
+  }
+  .drinks-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--white-dim);
+  }
+  .wines-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .wine-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1.5rem;
+  }
+  .wine-card h4 {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .wine-card p {
+    font-size: 0.72rem;
+    color: var(--white-dim);
+    line-height: 1.6;
+  }
+  .wine-card span {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    color: var(--gold);
+    display: block;
+    margin-top: 0.8rem;
+  }
+
+  .adega-photo {
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    margin-top: 1.8rem;
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .adega-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ── LOCATION ── */
+  .location-section {
+    background: var(--black-soft);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .location-info {
+    padding: 6rem 5rem;
+  }
+  .location-map {
+    background: var(--black-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+  }
+  .location-map iframe {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    border: none;
+    filter: grayscale(60%) contrast(95%) brightness(0.95);
+  }
+  .location-map-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,10,10,0.3) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .info-item {
+    margin-bottom: 2.5rem;
+  }
+  .info-item h4 {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .info-item p {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.7;
+  }
+  .info-item a {
+    color: var(--gold);
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    transition: color 0.3s;
+  }
+  .info-item a:hover { color: var(--gold-light); }
+
+  /* ── GALLERY ── */
+  .gallery-section {
+    background: var(--black);
+    padding: 8rem 4rem;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 280px;
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 4rem auto 0;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--black-mid);
+    border-radius: 4px;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .gallery-item:hover img {
+    transform: scale(1.1);
+  }
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 30%, rgba(10,10,10,0.4) 100%);
+    opacity: 0.6;
+    transition: opacity 0.4s;
+  }
+  .gallery-item:hover::after {
+    opacity: 0.2;
+  }
+
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.big { grid-column: span 2; grid-row: span 2; }
+
+  @media (max-width: 1100px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .gallery-section { padding: 5rem 2rem; }
+    .gallery-grid { gap: 1rem; margin-top: 3rem; }
+  }
+  @media (max-width: 500px) {
+    .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+    .gallery-item.big, .gallery-item.wide, .gallery-item.tall { grid-column: span 1; grid-row: span 1; }
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float {
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 999;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+  }
+  .whatsapp-float::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    animation: whatsappPulse 2.4s ease-out infinite;
+  }
+  .whatsapp-float svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--black);
+    position: relative;
+    z-index: 1;
+  }
+  .whatsapp-float:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+  }
+  .whatsapp-float:active { transform: scale(0.95); }
+  .whatsapp-float:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 4px;
+  }
+  @keyframes whatsappPulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+  @media (max-width: 900px) {
+    .whatsapp-float { right: 1.2rem; bottom: 1.2rem; width: 52px; height: 52px; }
+    .whatsapp-float svg { width: 24px; height: 24px; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black-soft);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .footer-brand .nav-logo { margin-bottom: 1rem; }
+  .footer-brand .nav-logo img { height: 46px; }
+  .footer-brand p {
+    font-size: 0.75rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+  }
+  .footer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .footer-center .gold-rule { width: 1px; height: 40px; margin: 0; }
+  .footer-logo-mark img {
+    height: 80px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .footer-right { text-align: right; }
+  .footer-social {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+  }
+  .footer-social a {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-social a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── REDUCED MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav {
+      padding: calc(1rem + env(safe-area-inset-top)) calc(1.25rem + env(safe-area-inset-right)) 1rem calc(1.25rem + env(safe-area-inset-left));
+      background: rgba(10,10,10,0.96);
+    }
+    .nav-logo,
+    .nav-toggle { z-index: 101; }
+    .nav-toggle {
+      display: flex;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-links {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(7.5rem, calc(env(safe-area-inset-top) + 6.5rem)) max(2rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(2rem, env(safe-area-inset-left));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(1.5rem, 5vh, 2.5rem);
+      background: var(--black);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-1rem);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0s linear 0.28s;
+      z-index: 99;
+    }
+    .nav-links.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition-delay: 0s;
+    }
+    .nav-links li { width: min(100%, 19rem); }
+    .nav-links a {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: clamp(0.82rem, 4vw, 1rem);
+      letter-spacing: 0.22em;
+    }
+    body.nav-open { overflow: hidden; }
+    .nav-cta { display: none; }
+    section { padding: 5rem 2rem; }
+    .about, .location-section, .drinks-section { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .experience { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; text-align: center; }
+    .footer-right { text-align: center; }
+    .footer-social { justify-content: center; }
+    .about-badge { right: 0; }
+    .nav-logo img { height: 40px; }
+  }
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 4.5rem; }
+    .wines-grid { grid-template-columns: 1fr; }
+    .intro-strip { gap: 2rem; padding: 1.4rem 1.5rem; }
+    .intro-strip p { font-size: 0.95rem; }
+    .menu-tabs { justify-content: flex-start; }
+    .tab-btn { padding: 1rem 1.4rem; white-space: nowrap; }
+    .hero-actions { flex-direction: column; width: 100%; max-width: 300px; }
+    .hero-eyebrow { letter-spacing: 0.2em; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://api.whatsapp.com/send/?phone=5551995124305&text&type=phone_number&app_absent=0" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="images/logo-horizontal-branco.png" alt="Taberna Bistrô Logo">
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#menu">Cardápio</a></li>
+    <li><a href="#adega">Adega</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Onde Estamos</a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+</nav>
+<div id="nav-sentinel" style="position:absolute;top:0;height:1px;width:1px;"></div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-divider"></div>
+  <p class="hero-eyebrow">Orla Gastronômica, Torres - RS</p>
+  <h1 class="hero-title">Taberna<br><em>Bistrô</em></h1>
+  <p class="hero-subtitle">Cozinha aberta & excelência à mesa</p>
+  <div class="hero-actions">
+    <a href="#menu" class="btn-primary">Ver Cardápio</a>
+    <a href="#galeria" class="btn-ghost">Ver Galeria</a>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <p>Frutos do Mar</p>
+  <div class="dot"></div>
+  <p>Carnes Nobres</p>
+  <div class="dot"></div>
+  <p>Adega Selecionada</p>
+  <div class="dot"></div>
+  <p>Drinks Exclusivos</p>
+  <div class="dot"></div>
+  <p>Torres · RS</p>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="about-visual reveal">
+    <div class="about-img-frame">
+      <img src="images/about.jpg" alt="Ambiente Taberna Bistrô" loading="lazy" decoding="async">
+    </div>
+    <div class="about-frame-border"></div>
+    <div class="about-badge">
+      <strong>10+</strong>
+      <span>Anos de<br>história</span>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="reveal">
+      <p class="section-label">Nossa história</p>
+      <h2 class="section-title">Uma experiência<br><em>inesquecível</em></h2>
+      <div class="gold-rule"></div>
+    </div>
+    <p class="reveal reveal-delay-1">
+      Na orla gastronômica de Torres, a Taberna Bistrô se consolida como referência de sofisticação e sabor. Com cozinha aberta e atendimento de excelência, cada refeição torna-se um ritual completo.
+    </p>
+    <p class="reveal reveal-delay-2">
+      Nossa culinária celebra os melhores ingredientes: camarões frescos, salmão premium, filés e entrecôtes selecionados, harmonizados com uma adega cuidadosamente escolhida e drinks assinados.
+    </p>
+    <div class="about-features reveal reveal-delay-3">
+      <div class="feature-item">Cozinha Aberta</div>
+      <div class="feature-item">Adega Exclusiva</div>
+      <div class="feature-item">Frutos do Mar</div>
+      <div class="feature-item">Carnes Nobres</div>
+      <div class="feature-item">Drinks Autorais</div>
+      <div class="feature-item">Vista para o rio</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU SECTION -->
+<section class="menu-section" id="menu">
+  <div class="reveal">
+    <p class="section-label">Cardápio</p>
+    <h2 class="section-title">O melhor da <em>gastronomia</em></h2>
+    <div class="gold-rule centered"></div>
+    <p class="menu-desc">Ingredientes selecionados, técnica apurada, prazer à mesa</p>
+  </div>
+
+  <div class="menu-tabs reveal" role="tablist" aria-label="Categorias do cardápio">
+    <button type="button" class="tab-btn active" data-tab="frutos" role="tab" aria-selected="true" aria-controls="tab-frutos" id="tabbtn-frutos">Frutos do Mar</button>
+    <button type="button" class="tab-btn" data-tab="carnes" role="tab" aria-selected="false" aria-controls="tab-carnes" id="tabbtn-carnes">Carnes Nobres</button>
+    <button type="button" class="tab-btn" data-tab="entradas" role="tab" aria-selected="false" aria-controls="tab-entradas" id="tabbtn-entradas">Entradas</button>
+  </div>
+
+  <div class="menu-grid">
+    <!-- FRUTOS DO MAR -->
+    <div class="menu-panel active" id="tab-frutos" role="tabpanel" aria-labelledby="tabbtn-frutos">
+      <div class="dish-card reveal">
+        <div class="dish-image">
+          <img src="images/117A3006.jpg" alt="Camarão na Manteiga" loading="lazy" decoding="async">
+          <span class="dish-tag">Chef's Pick</span>
+        </div>
+        <div class="dish-content">
+          <h3 class="dish-name">Camarão na Manteiga de Ervas</h3>
+          <p class="dish-desc">Camarões jumbo salteados em manteiga clarificada com ervas finas, alho confit e toque de limão siciliano. Acompanha risoto de açafrão.</p>
+          <div class="dish-price">Sob consulta</div>
+        </div>
+      </div>
+      <div class="dish-card reveal reveal-delay-1">
+        <div class="dish-image">
+          <img src="images/taberna-salmao-grelhado.jpg" alt="Salmão Grelhado" loading="lazy" decoding="async">
+        </div>
+        <div class="dish-content">
+          <h3 class="dish-name">Salmão Grelhado ao Molho</h3>
+          <p class="dish-desc">Filé de salmão grelhado em ponto perfeito, acompanhado de molho de alcaparras, purê de batata-doce e legumes salteados.</p>
+          <div class="dish-price">Sob consulta</div>
+        </div>
+      </div>
+      <div class="dish-card reveal reveal-delay-2">
+        <div class="dish-image">
+          <img src="images/taberna-camarao-internacional.jpg" alt="Camarão Internacional" loading="lazy" decoding="async">
+          <span class="dish-tag">Premium</span>
+        </div>
+        <div class="dish-content">
+          <h3 class="dish-name">Camarão Internacional</h3>
+          <p class="dish-desc">Camarões grandes preparados com molho especial da casa, pimentões assados e arroz negro. Uma ode ao mar gaúcho.</p>
+          <div class="dish-price">Sob consulta</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARNES -->
+    <div class="menu-panel" id="tab-carnes" role="tabpanel" aria-labelledby="tabbtn-carnes">
+      <div class="dish-card reveal">
+        <div class="dish-image">
+          <img src="images/taberna-file-mignon.jpg" alt="Filé Mignon Taberna" loading="lazy" decoding="async">
+          <span class="dish-tag">Signature</span>
+        </div>
+        <div class="dish-content">
+          <h3 class="dish-name">Filé Mignon Taberna</h3>
+          <p class="dish-desc">Filé mignon grelhado no ponto ideal, com molho de funghi porcini, medalhões de foie e acompanhamentos selecionados.</p>
+          <div class="dish-price">Sob consulta</div>
+        </div>
+      </div>
+      <div class="dish-card reveal reveal-delay-1">
+        <div class="dish-image">
+          <img src="images/taberna-entrecote-black-angus.jpg" alt="Entrecôte Black Angus" loading="lazy" decoding="async">
+        </div>
+        <div class="dish-content">
+          <h3 class="dish-name">Entrecôte Black Angus</h3>
+          <p class="dish-desc">Entrecôte de Black Angus grelhado, acompanha batatas rústicas assadas com alecrim e molho chimichurri especial.</p>
+          <div class="dish-price">Sob consulta</div>
+        </div>
+      </div>
+      <div class="dish-card reveal reveal-delay-2">
+        <div class="dish-image">
+          <img src="images/taberna-costela-bovina.jpg" alt="Costela Bovina" loading="lazy" decoding="async">
+          <span class="dish-tag">Premium</span>
+        </div>
+        <div class="dish-content">
+          <h3 class="dish-name">Costela Bovina 72h</h3>
+          <p class="dish-desc">Costela confitada por 72 horas, desfiada e grelhada, servida com polenta cremosa e chimichurri da casa.</p>
+          <div class="dish-price">Sob consulta</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTRADAS -->
+    <div class="menu-panel" id="tab-entradas" role="tabpanel" aria-labelledby="tabbtn-entradas">
+      <div class="dish-card reveal">
+        <div class="dish-image">
+          <img src="images/taberna-burrata-prosciutto.jpg" alt="Burrata com Prosciutto" loading="lazy" decoding="async">
+        </div>
+        <div class="dish-content">
+          <h3 class="dish-name">Burrata com Prosciutto</h3>
+          <p class="dish-desc">Burrata cremosa italiana, folhas de rúcula selvagem, prosciutto di Parma e redução balsâmica com azeite extravirgem.</p>
+          <div class="dish-price">Sob consulta</div>
+        </div>
+      </div>
+      <div class="dish-card reveal reveal-delay-1">
+        <div class="dish-image">
+          <img src="images/117A2804.jpg" alt="Croquetes de Camarão" loading="lazy" decoding="async">
+          <span class="dish-tag">Favorito</span>
+        </div>
+        <div class="dish-content">
+          <h3 class="dish-name">Croquetes de Camarão</h3>
+          <p class="dish-desc">Croquetes crocantes de camarão com cream cheese e ervas, servidos com aioli de limão siciliano e pimenta doce.</p>
+          <div class="dish-price">Sob consulta</div>
+        </div>
+      </div>
+      <div class="dish-card reveal reveal-delay-2">
+        <div class="dish-image">
+          <img src="images/117A2997.jpg" alt="Tábua de Frios Taberna" loading="lazy" decoding="async">
+        </div>
+        <div class="dish-content">
+          <h3 class="dish-name">Tábua de Frios Taberna</h3>
+          <p class="dish-desc">Seleção de embutidos e queijos importados, acompanha geleias artesanais, nozes e pão ciabatta.</p>
+          <div class="dish-price">Sob consulta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3.5rem;" class="reveal">
+    <a href="https://linktr.ee/tabernabistro" target="_blank" class="btn-primary">Baixar Cardápio</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" style="padding:0">
+  <div class="exp-col reveal">
+    <p class="exp-label">Ambiente</p>
+    <div class="gold-rule"></div>
+    <h3 class="exp-title">Cozinha Aberta</h3>
+    <p class="exp-text">Acompanhe a magia do preparo em tempo real. Nossa cozinha aberta convida você a ser parte da experiência desde o início.</p>
+  </div>
+  <div class="exp-col reveal reveal-delay-1">
+    <p class="exp-label">Localização</p>
+    <div class="gold-rule"></div>
+    <h3 class="exp-title">Orla de Torres</h3>
+    <p class="exp-text">Localizado na orla gastronômica de Torres-RS, o ambiente combina sofisticação, charme e a brisa única do litoral gaúcho.</p>
+  </div>
+  <div class="exp-col reveal reveal-delay-2">
+    <p class="exp-label">Excelência</p>
+    <div class="gold-rule"></div>
+    <h3 class="exp-title">Serviço à Mesa</h3>
+    <p class="exp-text">Da recepção à sobremesa, cada detalhe é pensado para que sua experiência seja memorável, única e digna de ser repetida.</p>
+  </div>
+</section>
+
+<!-- DRINKS & ADEGA -->
+<section class="drinks-section" id="adega" style="padding:0">
+  <div class="drinks-left">
+    <div class="reveal">
+      <p class="section-label">Bar & Drinks</p>
+      <h2 class="section-title">Drinques<br><em>autorais</em></h2>
+      <div class="gold-rule"></div>
+    </div>
+    <ul class="drinks-list">
+      <li class="reveal">Taberna Sour: gin, limão, clara e espuma de ervas</li>
+      <li class="reveal reveal-delay-1">Aperol Spritz Bistrô: com toque de tangerina e cardamomo</li>
+      <li class="reveal reveal-delay-2">Negroni Clássico: gin, Campari e vermute doce</li>
+      <li class="reveal reveal-delay-3">Mojito de Maracujá: com hortelã fresca e cachaça premium</li>
+    </ul>
+  </div>
+  <div class="drinks-right">
+    <div class="reveal">
+      <p class="section-label">Adega</p>
+      <h2 class="section-title">Vinhos<br><em>selecionados</em></h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="adega-photo reveal">
+      <img src="images/117A2362.jpg" alt="Adega da Taberna Bistrô" loading="lazy" decoding="async">
+    </div>
+    <div class="wines-grid">
+      <div class="wine-card reveal">
+        <h4>Tintos Premium</h4>
+        <p>Cabernet, Malbec e Syrah das melhores regiões do mundo</p>
+        <span>Adega selecionada</span>
+      </div>
+      <div class="wine-card reveal reveal-delay-1">
+        <h4>Brancos & Rosés</h4>
+        <p>Chardonnay e Sauvignon Blanc para harmonizar com frutos do mar</p>
+        <span>Harmonização perfeita</span>
+      </div>
+      <div class="wine-card reveal reveal-delay-2">
+        <h4>Espumantes</h4>
+        <p>Veuve Clicquot e rótulos nacionais de alto padrão</p>
+        <span>Para celebrar</span>
+      </div>
+      <div class="wine-card reveal reveal-delay-3">
+        <h4>Carta de Rótulos</h4>
+        <p>Mais de 30 rótulos nacionais e importados cuidadosamente selecionados</p>
+        <span>Consulte nosso sommelier</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="galeria">
+  <div class="reveal" style="text-align: center;">
+    <p class="section-label">Ambiente</p>
+    <h2 class="section-title">Galeria da <em>Taberna</em></h2>
+    <div class="gold-rule centered"></div>
+    <p style="font-family:var(--serif);font-style:italic;color:var(--white-dim);font-size:1.1rem;margin-top:0.5rem;">Sofisticação em cada detalhe, sabor em cada momento</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item big reveal">
+      <img src="images/117A3111.jpg" alt="Ambiente Taberna Bistrô" loading="lazy" decoding="async">
+    </div>
+    <div class="gallery-item tall reveal reveal-delay-1">
+      <img src="images/117A2362.jpg" alt="Detalhes Taberna Bistrô" loading="lazy" decoding="async">
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="images/117A2365.jpg" alt="Pratos Taberna Bistrô" loading="lazy" decoding="async">
+    </div>
+    <div class="gallery-item reveal">
+      <img src="images/117A2665.jpg" alt="Drinks Taberna Bistrô" loading="lazy" decoding="async">
+    </div>
+    <div class="gallery-item wide reveal reveal-delay-1">
+      <img src="images/117A2647.jpg" alt="Cozinha Aberta Taberna" loading="lazy" decoding="async">
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="images/117A2804.jpg" alt="Vinhos Taberna Bistrô" loading="lazy" decoding="async">
+    </div>
+    <div class="gallery-item tall reveal">
+      <img src="images/117A2997.jpg" alt="Ambiente Aconchegante" loading="lazy" decoding="async">
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="images/117A2938.jpg" alt="Experiência Gastronômica" loading="lazy" decoding="async">
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="images/117A3006.jpg" alt="Taberna Bistrô Torres" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="contato" style="padding:0">
+  <div class="location-info" style="padding:6rem 5rem;">
+    <div class="reveal">
+      <p class="section-label">Onde estamos</p>
+      <h2 class="section-title">Visite-<em>nos</em></h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="info-item reveal">
+      <h4>Endereço</h4>
+      <p>Orla Gastronômica<br>Torres, Rio Grande do Sul - RS<br>Brasil</p>
+    </div>
+    <div class="info-item reveal reveal-delay-1">
+      <h4>Horários</h4>
+      <p>Terça a Domingo<br>12h às 15h · 19h às 23h<br>Segunda fechado</p>
+    </div>
+    <div class="info-item reveal reveal-delay-2">
+      <h4>Contato</h4>
+      <a href="https://linktr.ee/tabernabistro" target="_blank">linktr.ee/tabernabistro</a>
+    </div>
+    <div class="info-item reveal reveal-delay-3">
+      <h4>Instagram</h4>
+      <a href="https://instagram.com/taberna_bistro" target="_blank">@taberna_bistro</a>
+    </div>
+    <div class="reveal" style="margin-top:2rem;">
+      <a href="https://api.whatsapp.com/send/?phone=5551995124305&text&type=phone_number&app_absent=0" class="btn-primary" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+  <div class="location-map">
+    <iframe
+      src="https://maps.google.com/maps?q=Torres,RS,Brasil&z=14&output=embed"
+      allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="location-map-overlay"></div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">
+      <img src="images/logo-horizontal-branco.png" alt="Taberna Bistrô Logo">
+    </a>
+    <p>Cozinha aberta & excelência à mesa.<br>Orla Gastronômica de Torres - RS.</p>
+  </div>
+  <div class="footer-center">
+    <div class="gold-rule" style="width:1px;height:42px;margin:0;"></div>
+    <div class="footer-logo-mark">
+      <img src="images/logo-simplificado.png" alt="Taberna Bistrô Logo">
+    </div>
+    <div class="gold-rule" style="width:1px;height:42px;margin:0;"></div>
+  </div>
+  <div class="footer-right">
+    <div class="footer-social">
+      <a href="https://instagram.com/taberna_bistro" target="_blank">Instagram</a>
+      <a href="https://linktr.ee/tabernabistro" target="_blank">Linktree</a>
+      <a href="https://api.whatsapp.com/send/?phone=5551995124305&text&type=phone_number&app_absent=0" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="footer-copy">© 2025 Taberna Bistrô. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  const navSentinel = document.getElementById('nav-sentinel');
+  const navObserver = new IntersectionObserver((entries) => {
+    navbar.classList.toggle('scrolled', !entries[0].isIntersecting);
+  }, { threshold: 0, rootMargin: '-50px 0px 0px 0px' });
+  navObserver.observe(navSentinel);
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  const setMobileNav = (open) => {
+    navLinks.classList.toggle('open', open);
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    document.body.classList.toggle('nav-open', open);
+  };
+  navToggle.addEventListener('click', () => {
+    setMobileNav(!navLinks.classList.contains('open'));
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => setMobileNav(false));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      setMobileNav(false);
+      navToggle.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900 && navLinks.classList.contains('open')) setMobileNav(false);
+  });
+
+  // Menu tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
